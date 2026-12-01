@@ -14,6 +14,8 @@
 <meta property="og:title" content="Zia-E-Madni Travel &amp; Tours | The Moonlit Pilgrimage">
 <meta property="og:description" content="Your journey to the Holy Lands, our priority.">
 <meta name="twitter:card" content="summary_large_image">
+<!-- The still photograph is the first paint and the fallback; the hero film is attached later, after load -->
+<link rel="preload" as="image" href="assets/images/hero/makkah-haram-night-960.webp" imagesrcset="assets/images/hero/makkah-haram-night-640.webp 640w, assets/images/hero/makkah-haram-night-960.webp 960w, assets/images/hero/makkah-haram-night-1222.webp 1222w, assets/images/hero/makkah-haram-night-1800.webp 1800w" imagesizes="(min-width: 900px) 80vw, 140vw" fetchpriority="high">
 
 <!-- Mark the page as JS-enabled for reveal animations; removed again if scripts fail to load -->
 <script>
@@ -725,14 +727,151 @@ img:not([src]){visibility:hidden}
   @media (max-width:899px){.story__media .frame{padding-top:110%}.g{min-height:58vw}.g--tall{min-height:110vw}}
 }
 
+/* =====================================================================
+   REVISION 03 · PREMIUM LAYER
+   Refinement only: same palette (obsidian · charcoal · moon · silver · ruby) and the same
+   three typefaces. Lighter display weights, Roman-numeral section marks, deeper
+   surfaces, finer buttons, the cinematic hero and the new sections.
+   ===================================================================== */
+:root{--ruby-glow:rgba(186,38,64,.5)}
+html{scrollbar-width:thin;scrollbar-color:#2B2E37 var(--obsidian)}
+body{font-feature-settings:"kern","liga"}
+.section{padding:clamp(88px,12vw,168px) 0}
+
+/* ---- type ---- */
+.title{font-weight:300;font-size:clamp(2.7rem,5.6vw,5.1rem);line-height:1;letter-spacing:-.015em;font-optical-sizing:auto}
+.title--xl{font-size:clamp(2.9rem,7vw,6.4rem);max-width:17ch}
+.title em,.hero__tag em,.concierge__title em,.dlg h3 em,.memories__title em,.holy__cap em,.mem-soon em{font-weight:300}
+.lede{font-weight:300}
+.shead__lede{font-size:1.0625rem;line-height:1.7}
+.eyebrow{letter-spacing:.18em;font-size:.6875rem}
+.eyebrow[data-n]::before{content:attr(data-n);width:auto;height:auto;padding-right:14px;background:none;border-right:1px solid var(--line-2);font:500 1.05rem/1 var(--serif);letter-spacing:.14em;color:var(--ruby-hi);text-transform:none}
+.verse__en{font-weight:300;font-size:clamp(1.4rem,2.3vw,1.8rem)}
+.fact__num{font-weight:300;font-size:clamp(3.2rem,6vw,5.2rem)}
+.detail h2{font-weight:300}
+.footer__tag{font-weight:300;font-size:1.6rem}
+
+/* ---- buttons ---- */
+.btn{position:relative;overflow:hidden;isolation:isolate;min-height:52px;padding:0 28px;letter-spacing:.14em;border-radius:1px}
+.btn--sm{min-height:42px;padding:0 20px}
+.btn--ruby{background:linear-gradient(180deg,#B7233D 0,#8E1A2E 100%);border-color:#B7233D;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 14px 28px -14px var(--ruby-glow)}
+.btn--ruby:hover{background:linear-gradient(180deg,#C72B47 0,#A01F35 100%);border-color:#C72B47;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 18px 36px -14px var(--ruby-glow)}
+.btn--ruby::after{content:"";position:absolute;top:0;bottom:0;left:0;width:100%;pointer-events:none;background:linear-gradient(100deg,transparent 32%,rgba(255,255,255,.2) 50%,transparent 68%);transform:translateX(-120%);transition:transform .9s var(--ease)}
+.btn--ruby:hover::after{transform:translateX(120%)}
+.btn--line{border-color:rgba(183,189,199,.42)}
+.fab{background:linear-gradient(180deg,#B7233D 0,#8E1A2E 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 14px 34px rgba(0,0,0,.55)}
+
+/* ---- header ---- */
+.nav a{font-size:.72rem;letter-spacing:.12em;white-space:nowrap}
+.brand__txt b{font-weight:400;letter-spacing:.16em;font-size:1.2rem;white-space:nowrap}
+.site-header.is-solid,body.menu-open .site-header{background:linear-gradient(180deg,rgba(8,10,14,.95),rgba(8,10,14,.85));box-shadow:0 1px 0 rgba(165,31,53,.3)}
+
+/* ---- hero: the film, the scene caption, a quieter composition ---- */
+.hero__film{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:56% 52%;opacity:0;transition:opacity 1.8s var(--ease);pointer-events:none;background:var(--obsidian)}
+.hero.has-film .hero__film{opacity:1}
+.hero__shade{background:
+  linear-gradient(90deg,rgba(8,10,14,.94) 0,rgba(8,10,14,.74) 26%,rgba(8,10,14,.3) 54%,rgba(8,10,14,.06) 100%),
+  linear-gradient(180deg,rgba(8,10,14,.7) 0,rgba(8,10,14,0) 22%,rgba(8,10,14,0) 52%,rgba(8,10,14,.86) 88%,var(--obsidian) 100%)}
+.hero__orn{opacity:.34}
+.hero__copy{max-width:min(100%,880px)}
+.hero__name{font-weight:300;font-size:clamp(2.3rem,min(6.4vw,10.4vh),5.6rem);letter-spacing:.09em}
+.hero__tag{font-weight:300;font-size:clamp(1.8rem,min(3.4vw,5.8vh),3.3rem)}
+.hero__desc{letter-spacing:.2em}
+.hero__scene{position:absolute;z-index:3;right:max(var(--gut),calc((100% - var(--wrap)) / 2));bottom:clamp(110px,16vh,156px);display:flex;align-items:center;gap:18px;margin:0;font:500 .6875rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--silver);opacity:0;transition:opacity 1.2s var(--ease) .8s;pointer-events:none}
+.hero.has-film .hero__scene{opacity:1}
+.hero__scene-t{display:grid;justify-items:end}
+.hero__scene-t>span{grid-area:1/1;opacity:0;transform:translateY(6px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.hero__scene[data-i="0"] .hero__scene-t>span:nth-child(1),.hero__scene[data-i="1"] .hero__scene-t>span:nth-child(2){opacity:1;transform:none}
+.hero__bars{display:flex;gap:6px;font-style:normal}
+.hero__bars u{display:block;width:28px;height:2px;background:var(--line-2);text-decoration:none;transition:background-color .6s}
+.hero__scene[data-i="0"] .hero__bars u:nth-child(1),.hero__scene[data-i="1"] .hero__bars u:nth-child(2){background:var(--ruby-hi)}
+.plan{--fill:#0F1117;box-shadow:0 34px 70px -22px rgba(0,0,0,.8)}
+
+/* ---- package passes ---- */
+.passes{gap:clamp(22px,2.6vw,36px)}
+.pass{--fill:#14161C}
+.pass__title{font-size:clamp(1.7rem,2.3vw,2.15rem)}
+.chips li{background:rgba(183,189,199,.05);border-color:rgba(183,189,199,.22)}
+.fare__main{font-size:clamp(2.7rem,3.8vw,3.4rem);letter-spacing:-.01em}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .fare__main{background:linear-gradient(100deg,var(--moon) 25%,#C3C8D1 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+  .fare__main small{-webkit-text-fill-color:var(--silver);color:var(--silver)}
+}
+.dep{transition:background-color .5s var(--ease)}
+.dep:hover{background:linear-gradient(90deg,rgba(183,189,199,.06),transparent 65%)}
+
+/* ---- services ---- */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(40px,5vw,72px);border-top:1px solid var(--line-2)}
+.svc li{position:relative;padding:clamp(30px,3.6vw,52px) clamp(20px,2.8vw,44px);border-bottom:1px solid var(--line)}
+.svc li:not(:nth-child(3n+1)){border-left:1px solid var(--line)}
+.svc__ic{position:relative;display:grid;place-items:center;width:66px;height:66px;border-radius:50%;border:1px solid var(--line-2);color:var(--moon);background:radial-gradient(circle at 30% 25%,rgba(183,189,199,.16),transparent 72%);transition:transform .8s var(--ease),border-color .4s}
+.svc__ic::after{content:"";position:absolute;top:-1px;left:50%;width:6px;height:6px;background:var(--ruby);transform:translate(-50%,-50%) rotate(45deg)}
+.svc__ic .ic{width:27px;height:27px}
+@media (hover:hover){.svc li:hover .svc__ic{transform:rotate(12deg);border-color:rgba(183,189,199,.55)}}
+.svc h3{margin-top:26px;font:400 clamp(1.65rem,2.2vw,2rem)/1.1 var(--serif);color:var(--moon)}
+.svc p{margin-top:12px;max-width:34ch;color:var(--text);font-size:.975rem;line-height:1.65}
+
+/* ---- the two holy cities ---- */
+.holy{background:radial-gradient(70% 46% at 18% 0,rgba(183,189,199,.065),transparent 70%),var(--obsidian)}
+.holy__grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,2.6vw,36px);margin-top:clamp(40px,5vw,72px);align-items:stretch}
+.holy__card{--cut:26px;--fill:var(--charcoal);display:flex;flex-direction:column;min-width:0}
+.holy__media{position:relative;flex:1 1 auto;min-height:clamp(440px,50vw,660px);overflow:hidden;background:var(--obsidian);isolation:isolate}
+.holy__media img,.holy__media video{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%;object-fit:cover}
+.holy__card--makkah .holy__media img{object-position:46% 50%}
+.holy__media video{opacity:0;transition:opacity 1.4s var(--ease)}
+.holy__media.has-film video{opacity:1}
+.holy__media::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,10,14,.3) 0,rgba(8,10,14,0) 24%,rgba(8,10,14,.42) 52%,rgba(8,10,14,.88) 80%,rgba(20,22,28,.98) 100%)}
+.holy__cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 clamp(22px,2.6vw,34px) clamp(22px,2.6vw,30px)}
+.holy__cap h3{margin-top:12px;font:300 clamp(2.1rem,3.2vw,3.05rem)/1.05 var(--serif);color:var(--moon);text-wrap:balance}
+.holy__cap em{font-style:italic;color:var(--silver)}
+.holy__body{padding:clamp(20px,2.4vw,30px) clamp(22px,2.6vw,34px) clamp(26px,3vw,36px)}
+.holy__lbl{font:600 .6875rem/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--silver)}
+.holy__hotels{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.holy__hotels li{padding:8px 14px;border:1px solid var(--line-2);border-radius:999px;font:500 .8125rem/1.2 var(--sans);color:var(--moon);background:rgba(183,189,199,.05)}
+
+/* ---- Iraq tour memories ---- */
+.memories{margin-top:clamp(64px,8vw,120px);padding-top:clamp(40px,5vw,72px);border-top:1px solid var(--line-2)}
+.memories__title{margin-top:16px;font:300 clamp(2rem,3.8vw,3.3rem)/1.05 var(--serif);color:var(--moon)}
+.memories__title em{font-style:italic;color:var(--silver)}
+.memories__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:clamp(20px,2.4vw,32px);margin-top:clamp(28px,4vw,48px)}
+.mem{min-width:0}
+.mem--wide{grid-column:span 2}
+.vplate--wide{aspect-ratio:16/9;max-height:none}
+.mem__txt h4{margin-top:16px;font:400 1.5rem/1.2 var(--serif);color:var(--moon)}
+.mem__txt p{margin-top:6px;color:var(--text);font-size:.9375rem}
+.mem-soon{--cut:26px;--fill:#0F1117;grid-column:1/-1;max-width:840px;margin-inline:auto;width:100%;padding:clamp(34px,5vw,64px);text-align:center}
+.mem-soon h3{margin-top:16px;font:300 clamp(1.8rem,3.2vw,2.7rem)/1.15 var(--serif);color:var(--moon);text-wrap:balance}
+.mem-soon em{font-style:italic;color:var(--silver)}
+.mem-soon p{margin:14px auto 0;max-width:46ch}
+
+/* ---- responsive ---- */
+@media (max-width:1060px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.svc li:not(:nth-child(3n+1)){border-left:0}.svc li:nth-child(even){border-left:1px solid var(--line)}}
+@media (max-width:899px){
+  /* cinematic hero, full screen: photograph and film are full-bleed, copy sits at the bottom on a dark gradient */
+  .hero{min-height:100vh;min-height:100svh;align-items:flex-end}
+  .hero__img{top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover;object-position:48% 58%;-webkit-mask-image:none;mask-image:none}
+  .hero__film{object-position:50% 50%}
+  .hero__shade{background:linear-gradient(180deg,rgba(8,10,14,.74) 0,rgba(8,10,14,0) 24%,rgba(8,10,14,.04) 38%,rgba(8,10,14,.82) 70%,var(--obsidian) 100%)}
+  .hero__in{padding:calc(var(--hh) + 24px) 0 96px}
+  .hero__name{font-size:clamp(2rem,9.4vw,3.6rem);letter-spacing:.06em}
+  .hero__tag{font-size:clamp(1.65rem,7.4vw,2.4rem)}
+  .hero__scene{right:var(--gut);bottom:auto;top:calc(var(--hh) + 16px)}
+  .hero__orn{display:none}
+  .holy__grid{grid-template-columns:1fr}
+  .holy__media{min-height:clamp(380px,100vw,520px)}
+  .title{font-size:clamp(2.5rem,9.6vw,3.6rem)}
+}
+@media (max-width:620px){.mem--wide{grid-column:auto}}
+@media (max-width:560px){.svc{grid-template-columns:1fr}.svc li:nth-child(even){border-left:0}}
+
 </style>
 <!-- Fonts: non-blocking. Cormorant Garamond (headings) · Inter (body) · Amiri (Arabic verse, tiny subset) -->
 <link rel="stylesheet" media="print" onload="this.media='all'"
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500;600&display=swap">
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" media="print" onload="this.media='all'"
       href="https://fonts.googleapis.com/css2?family=Amiri&display=swap&text=%D8%AC%D9%8E%D8%B9%D9%8E%D9%84%D9%8E%20%D8%A7%D9%84%D9%84%D9%8E%D9%91%D9%87%D9%8F%20%D8%A7%D9%84%D9%92%D9%83%D9%8E%D8%B9%D9%92%D8%A8%D9%8E%D8%A9%D9%8E%20%D8%A7%D9%84%D9%92%D8%A8%D9%8E%D9%8A%D9%92%D8%AA%D9%8E%20%D8%A7%D9%84%D9%92%D8%AD%D9%8E%D8%B1%D9%8E%D8%A7%D9%85%D9%8E%20%D9%82%D9%90%D9%8A%D9%8E%D8%A7%D9%85%D9%8B%D8%A7%20%D9%84%D9%90%D9%84%D9%86%D9%8E%D9%91%D8%A7%D8%B3%D9%90">
 <noscript>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@400;500;600&display=swap">
 </noscript>
 </head>
 
@@ -753,6 +892,11 @@ img:not([src]){visibility:hidden}
   <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
   <symbol id="i-plane" viewBox="0 0 24 24"><path d="M21 4.5c-.6-.6-2-.2-3 .8l-3.2 3.2-8.3-2-1.4 1.4 6.2 3.6-2.8 3-2.4-.4-1 1 3.4 1.8 1.8 3.4 1-1-.4-2.4 3-2.8 3.6 6.2 1.4-1.4-2-8.3 3.2-3.2c1-1 1.4-2.4.8-3Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></symbol>
   <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-passport" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8.5 16.5h7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-hotel" viewBox="0 0 24 24"><path d="M5 21V5.5A1.5 1.5 0 0 1 6.5 4h7A1.5 1.5 0 0 1 15 5.5V21M15 9.5h3a1 1 0 0 1 1 1V21M3 21h18M8.5 8h2M8.5 12h2M8.5 16h2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-guide" viewBox="0 0 24 24"><circle cx="9" cy="7.5" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3.5 20v-1.2A5.5 5.5 0 0 1 9 13.3a5.5 5.5 0 0 1 5.5 5.5V20M18.5 4v8.5M18.5 4l3.5 1.5-3.5 1.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bus" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4 11h16M7.5 14.2h.01M16.5 14.2h.01M7 17v2.2M17 17v2.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-dome" viewBox="0 0 24 24"><path d="M4 20v-6.5h16V20M2.5 20h19M7 13.5C7 10.2 9.2 8 12 8s5 2.2 5 5.5M12 8V5.2M12 5.2l-1-1.4h2l-1 1.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
 <!-- Scroll sentinels (IntersectionObserver — no scroll listeners) -->
@@ -767,11 +911,11 @@ img:not([src]){visibility:hidden}
     </a>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="#home" data-nav="home">Home</a>
-      <a href="#story" data-nav="story">Our Story</a>
       <a href="#umrah" data-nav="umrah">Umrah</a>
-      <a href="#tickets" data-nav="tickets">Tickets</a>
       <a href="#ramadan" data-nav="ramadan">Ramadan</a>
+      <a href="#tickets" data-nav="tickets">Tickets</a>
       <a href="#iraq" data-nav="iraq">Iraq Tours</a>
+      <a href="#story" data-nav="story">Our Story</a>
       <a href="#experiences" data-nav="experiences">Experiences</a>
       <a href="#testimonials" data-nav="testimonials">Testimonials</a>
       <a href="#contact" data-nav="contact">Contact</a>
@@ -788,15 +932,16 @@ img:not([src]){visibility:hidden}
   <div class="menu__in wrap">
     <nav class="menu__nav" aria-label="Mobile">
       <a href="#home" data-nav="home"><i>01</i>Home</a>
-      <a href="#story" data-nav="story"><i>02</i>Our Story</a>
-      <a href="#umrah" data-nav="umrah"><i>03</i>Umrah Packages</a>
+      <a href="#umrah" data-nav="umrah"><i>02</i>Umrah Packages</a>
+      <a href="#holy" data-nav="holy"><i>03</i>Makkah &amp; Madinah</a>
       <a href="#departures" data-nav="departures"><i>04</i>Departures</a>
-      <a href="#tickets" data-nav="tickets"><i>05</i>Flight Tickets</a>
-      <a href="#ramadan" data-nav="ramadan"><i>06</i>Ramadan Umrah</a>
+      <a href="#ramadan" data-nav="ramadan"><i>05</i>Ramadan Umrah</a>
+      <a href="#tickets" data-nav="tickets"><i>06</i>Flight Tickets</a>
       <a href="#iraq" data-nav="iraq"><i>07</i>Iraq Tours</a>
-      <a href="#experiences" data-nav="experiences"><i>08</i>Experiences</a>
-      <a href="#testimonials" data-nav="testimonials"><i>09</i>Testimonials</a>
-      <a href="#contact" data-nav="contact"><i>10</i>Contact</a>
+      <a href="#story" data-nav="story"><i>08</i>Our Story</a>
+      <a href="#experiences" data-nav="experiences"><i>09</i>Experiences</a>
+      <a href="#testimonials" data-nav="testimonials"><i>10</i>Testimonials</a>
+      <a href="#contact" data-nav="contact"><i>11</i>Contact</a>
     </nav>
     <div class="menu__foot">
       <a class="btn btn--ruby" href="#contact" data-wa="general"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> Enquire on WhatsApp</a>
@@ -807,9 +952,7 @@ img:not([src]){visibility:hidden}
 
 <main id="main">
 
-<!-- =====================================================================
-     1 · HOME
-     ===================================================================== -->
+<!-- ===== HOME · CINEMATIC HERO, PLAN YOUR JOURNEY, CREDENTIALS ===== -->
 <section id="home" class="home" aria-label="Zia-E-Madni Travel &amp; Tours">
 
   <div class="hero">
@@ -817,9 +960,11 @@ img:not([src]){visibility:hidden}
       <img class="hero__img"
            src="assets/images/hero/makkah-haram-night-960.webp"
            srcset="assets/images/hero/makkah-haram-night-640.webp 640w, assets/images/hero/makkah-haram-night-960.webp 960w, assets/images/hero/makkah-haram-night-1222.webp 1222w, assets/images/hero/makkah-haram-night-1800.webp 1800w"
-           sizes="(min-width: 900px) 80vw, 100vw"
+           sizes="(min-width: 900px) 80vw, 140vw"
            width="1222" height="860" fetchpriority="high" decoding="async"
            alt="The Haram in Makkah at night, pilgrims in white gathered around the Kaaba">
+      <!-- Cinematic film: no source until the page has loaded (see initHeroFilm). Muted, looping, no audio track. -->
+      <video class="hero__film" id="hero-film" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback></video>
       <span class="hero__shade" aria-hidden="true"></span>
       <span class="hero__veil" aria-hidden="true"></span>
     </div>
@@ -839,13 +984,13 @@ img:not([src]){visibility:hidden}
         <p class="hero__desc hz" style="--d:.6s">TRAVEL &amp; TOURS (PVT. LTD.)</p>
         <span class="rule hz" style="--d:.75s" aria-hidden="true"></span>
         <p class="hero__tag hz" style="--d:.85s" data-typewriter>Your trusted partner for <em>Hajj, Umrah &amp; Tours</em></p>
-        <p class="hero__trio hz" style="--d:1s">DISCOVER <i aria-hidden="true">•</i> EXPERIENCE <i aria-hidden="true">•</i> TRAVEL</p>
         <div class="hero__cta hz" style="--d:1.15s">
           <a class="btn btn--ruby" href="#umrah">Explore our journeys <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="btn btn--line" href="#story">Discover our story</a>
         </div>
       </div>
     </div>
+    <p class="hero__scene" data-i="0" aria-hidden="true"><span class="hero__scene-t"><span>Makkah al-Mukarramah</span><span>Madinah al-Munawwarah</span></span><i class="hero__bars"><u></u><u></u></i></p>
   </div>
 
   <!-- Quick enquiry bar: builds a WhatsApp message, nothing is stored -->
@@ -875,59 +1020,12 @@ img:not([src]){visibility:hidden}
   </div>
 </section>
 
-<!-- =====================================================================
-     2 · OUR STORY
-     ===================================================================== -->
-<section id="story" class="section story">
-  <img class="story__mark" src="assets/logos/zia-e-madni-calligraphy-640.webp" width="883" height="760" alt="" aria-hidden="true" loading="lazy">
-  <div class="wrap story__grid">
-    <div class="story__media rv">
-      <div class="frame-wrap">
-        <figure class="plate frame zoom" style="--cut:26px">
-          <picture>
-            <img src="assets/images/places/madinah-masjid-nabawi-1200.webp"
-                 srcset="assets/images/places/madinah-masjid-nabawi-640.webp 640w, assets/images/places/madinah-masjid-nabawi-1200.webp 1200w"
-                 sizes="(min-width: 900px) 520px, 92vw"
-                 width="1200" height="857" loading="lazy" decoding="async"
-                 alt="Masjid al-Nabawi and the Green Dome at night, Madinah">
-          </picture>
-          <span class="frame__shade" aria-hidden="true"></span>
-          <figcaption>Madinah al-Munawwarah <small>Photograph supplied by the company</small></figcaption>
-        </figure>
-        <img class="orb orb--story" src="assets/icons/bezel-rings.svg" width="600" height="600" alt="" aria-hidden="true" loading="lazy">
-      </div>
-    </div>
-
-    <div class="story__copy">
-      <p class="eyebrow rv">Our story</p>
-      <h2 class="title rv-h">A journey built on trust. <em>A purpose rooted in faith.</em></h2>
-      <p class="lede rv">Some journeys ask for more than a destination. They ask for time, thought and care.</p>
-      <p class="body-copy rv">Zia-E-Madni is shaping a travel experience centred on the significance of the Holy Lands and the people making the journey. Begin with a conversation; make room for the details that matter to you.</p>
-
-      <dl class="dossier rv">
-        <div><dt>Company</dt><dd data-bind="brand.legalName"></dd></div>
-        <div data-render="established" hidden><dt>Established</dt><dd></dd></div>
-        <div>
-          <dt>Accreditation</dt>
-          <dd class="accred">
-            <img src="assets/logos/iata-accredited-agent.png" width="183" height="123" alt="IATA accredited agent" loading="lazy">
-            <img src="assets/logos/taap-member.png" width="179" height="147" alt="Travel Agents Association of Pakistan (TAAP)" loading="lazy">
-            <span data-bind="brand.glNumber"></span>
-          </dd>
-        </div>
-      </dl>
-    </div>
-  </div>
-</section>
-
-<!-- =====================================================================
-     3 · UMRAH PACKAGES
-     ===================================================================== -->
+<!-- ===== UMRAH PACKAGES ===== -->
 <section id="umrah" class="section section--line">
   <div class="wrap">
     <header class="shead rv">
       <div>
-        <p class="eyebrow">Umrah packages</p>
+        <p data-n="I" class="eyebrow">Umrah packages</p>
         <h2 class="title rv-h">Your next journey to the <em>Holy Lands.</em></h2>
       </div>
       <p class="shead__lede">Direct-airline group Umrah with visa, hotels, group leader, bus transport and ziyaraat. Prices in PKR, exactly as published by the company.</p>
@@ -936,26 +1034,104 @@ img:not([src]){visibility:hidden}
   </div>
 </section>
 
-<!-- =====================================================================
-     4 · UPCOMING DEPARTURES
-     ===================================================================== -->
+<!-- ===== SERVICES ===== -->
+<section id="services" class="section section--alt services">
+  <div class="wrap">
+    <header class="shead rv">
+      <div>
+        <p data-n="II" class="eyebrow">Services</p>
+        <h2 class="title rv-h">Every detail of the journey, <em>arranged.</em></h2>
+      </div>
+      <p class="shead__lede">What our group Umrah packages include, as published on each package, and the ticketing that supports them.</p>
+    </header>
+    <ul class="svc" data-render="services"></ul>
+  </div>
+</section>
+
+<!-- ===== MAKKAH & MADINAH ===== -->
+<section id="holy" class="section holy">
+  <div class="wrap">
+    <header class="shead rv">
+      <div>
+        <p data-n="III" class="eyebrow">The two holy cities</p>
+        <h2 class="title rv-h">Makkah. <em>Madinah.</em></h2>
+      </div>
+      <p class="shead__lede">The heart of every journey. Distances and nights for each hotel are shown on the package it belongs to.</p>
+    </header>
+    <div class="holy__grid">
+      <article class="holy__card holy__card--makkah plate plate--tab rv">
+        <div class="holy__media">
+          <img src="assets/images/hero/makkah-haram-night-960.webp"
+               srcset="assets/images/hero/makkah-haram-night-640.webp 640w, assets/images/hero/makkah-haram-night-960.webp 960w, assets/images/hero/makkah-haram-night-1222.webp 1222w"
+               sizes="(min-width: 900px) 42vw, 100vw" width="1222" height="860" loading="lazy" decoding="async"
+               alt="The Haram in Makkah at night, pilgrims in white gathered around the Kaaba">
+          <video id="holy-film" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback></video>
+          <div class="holy__cap">
+            <p class="eyebrow">Makkah al-Mukarramah</p>
+            <h3>The Haram <em>by night</em></h3>
+          </div>
+        </div>
+        <div class="holy__body">
+          <p class="holy__lbl">Hotels on our current packages</p>
+          <ul class="holy__hotels" data-render="hotels-makkah"></ul>
+        </div>
+      </article>
+      <article class="holy__card holy__card--madinah plate plate--tab rv" style="--rd:.12s">
+        <div class="holy__media">
+          <img src="assets/images/places/madinah-masjid-nabawi-1200.webp"
+               srcset="assets/images/places/madinah-masjid-nabawi-640.webp 640w, assets/images/places/madinah-masjid-nabawi-1200.webp 1200w, assets/images/places/madinah-masjid-nabawi-1600.webp 1600w"
+               sizes="(min-width: 900px) 58vw, 100vw" width="1200" height="857" loading="lazy" decoding="async"
+               alt="Masjid al-Nabawi and the Green Dome at night, Madinah">
+          <div class="holy__cap">
+            <p class="eyebrow">Madinah al-Munawwarah</p>
+            <h3>Masjid an-Nabawi &amp; the <em>Green Dome</em></h3>
+          </div>
+        </div>
+        <div class="holy__body">
+          <p class="holy__lbl">Hotels on our current packages</p>
+          <ul class="holy__hotels" data-render="hotels-madinah"></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== UPCOMING DEPARTURES ===== -->
 <section id="departures" class="section section--alt">
   <div class="wrap">
     <header class="shead shead--stack rv">
-      <p class="eyebrow">Upcoming departures</p>
+      <p data-n="IV" class="eyebrow">Upcoming departures</p>
       <h2 class="title rv-h">The journey <em>awaits.</em></h2>
     </header>
     <ol class="board" data-render="departures"></ol>
   </div>
 </section>
 
-<!-- =====================================================================
-     5 · FLIGHT TICKETS
-     ===================================================================== -->
+<!-- ===== RAMADAN UMRAH ===== -->
+<section id="ramadan" class="section ramadan">
+  <div class="ramadan__bg" aria-hidden="true">
+    <img src="assets/images/places/madinah-masjid-nabawi-1200.webp"
+         srcset="assets/images/places/madinah-masjid-nabawi-640.webp 640w, assets/images/places/madinah-masjid-nabawi-1200.webp 1200w, assets/images/places/madinah-masjid-nabawi-1600.webp 1600w"
+         sizes="100vw" width="1200" height="857" alt="" loading="lazy" decoding="async">
+  </div>
+  <img class="ramadan__orn" src="assets/icons/crescent-orbit.svg" width="400" height="400" alt="" aria-hidden="true" loading="lazy">
+  <div class="wrap">
+    <header class="shead rv">
+      <div>
+        <p data-n="V" class="eyebrow">Ramadan Umrah</p>
+        <h2 class="title rv-h">A sacred journey. <em>A special Ramadan experience.</em></h2>
+      </div>
+      <p class="shead__lede">Ramadan Umrah packages, with hotels, dates and prices exactly as published by the company.</p>
+    </header>
+    <div class="passes" data-render="ramadan"></div>
+  </div>
+</section>
+
+<!-- ===== FLIGHT TICKETS ===== -->
 <section id="tickets" class="section">
   <div class="wrap tickets">
     <div class="tickets__copy">
-      <p class="eyebrow rv">Flight tickets</p>
+      <p data-n="VI" class="eyebrow rv">Flight tickets</p>
       <h2 class="title rv-h">International &amp; domestic <em>tickets available now.</em></h2>
       <ul class="tick-list rv" data-render="ticket-services"></ul>
       <div class="actions rv">
@@ -979,36 +1155,12 @@ img:not([src]){visibility:hidden}
   </div>
 </section>
 
-<!-- =====================================================================
-     6 · RAMADAN UMRAH
-     ===================================================================== -->
-<section id="ramadan" class="section ramadan">
-  <div class="ramadan__bg" aria-hidden="true">
-    <img src="assets/images/places/madinah-masjid-nabawi-1200.webp"
-         srcset="assets/images/places/madinah-masjid-nabawi-640.webp 640w, assets/images/places/madinah-masjid-nabawi-1200.webp 1200w, assets/images/places/madinah-masjid-nabawi-1600.webp 1600w"
-         sizes="100vw" width="1200" height="857" alt="" loading="lazy" decoding="async">
-  </div>
-  <img class="ramadan__orn" src="assets/icons/crescent-orbit.svg" width="400" height="400" alt="" aria-hidden="true" loading="lazy">
-  <div class="wrap">
-    <header class="shead rv">
-      <div>
-        <p class="eyebrow">Ramadan Umrah</p>
-        <h2 class="title rv-h">A sacred journey. <em>A special Ramadan experience.</em></h2>
-      </div>
-      <p class="shead__lede">Confirmed Ramadan packages will be presented here.</p>
-    </header>
-    <div class="passes" data-render="ramadan"></div>
-  </div>
-</section>
-
-<!-- =====================================================================
-     7 · IRAQ TOURS
-     ===================================================================== -->
+<!-- ===== IRAQ TOURS · MEMORIES ===== -->
 <section id="iraq" class="section section--alt">
   <div class="wrap">
     <header class="shead rv">
       <div>
-        <p class="eyebrow">Iraq tours · Coming soon</p>
+        <p data-n="VII" class="eyebrow">Iraq tours · Coming soon</p>
         <h2 class="title rv-h">Discover the historical and spiritual heritage of <em>Iraq.</em></h2>
       </div>
     </header>
@@ -1017,17 +1169,65 @@ img:not([src]){visibility:hidden}
       <p class="body-copy">Tour schedules, prices and inclusions will be published once confirmed. Ask our team to be informed first.</p>
       <a class="btn btn--line" data-wa="iraq" href="#contact">Ask about Iraq tours <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
+    <div class="memories" id="iraq-memories">
+      <header class="memories__head rv">
+        <p class="eyebrow">Iraq tour memories</p>
+        <h3 class="memories__title">Moments from our <em>journeys.</em></h3>
+      </header>
+      <div class="memories__grid" data-render="iraq-memories"></div>
+    </div>
   </div>
 </section>
 
-<!-- =====================================================================
-     8 · EXPERIENCES (photographic gallery)
-     ===================================================================== -->
-<section id="experiences" class="section">
+<!-- ===== OUR STORY ===== -->
+<section id="story" class="section story">
+  <img class="story__mark" src="assets/logos/zia-e-madni-calligraphy-640.webp" width="883" height="760" alt="" aria-hidden="true" loading="lazy">
+  <div class="wrap story__grid">
+    <div class="story__media rv">
+      <div class="frame-wrap">
+        <figure class="plate frame zoom" style="--cut:26px">
+          <picture>
+            <img src="assets/images/places/madinah-masjid-nabawi-1200.webp"
+                 srcset="assets/images/places/madinah-masjid-nabawi-640.webp 640w, assets/images/places/madinah-masjid-nabawi-1200.webp 1200w"
+                 sizes="(min-width: 900px) 520px, 92vw"
+                 width="1200" height="857" loading="lazy" decoding="async"
+                 alt="Masjid al-Nabawi and the Green Dome at night, Madinah">
+          </picture>
+          <span class="frame__shade" aria-hidden="true"></span>
+          <figcaption>Madinah al-Munawwarah <small>Photograph supplied by the company</small></figcaption>
+        </figure>
+        <img class="orb orb--story" src="assets/icons/bezel-rings.svg" width="600" height="600" alt="" aria-hidden="true" loading="lazy">
+      </div>
+    </div>
+
+    <div class="story__copy">
+      <p data-n="VIII" class="eyebrow rv">Our story</p>
+      <h2 class="title rv-h">A journey built on trust. <em>A purpose rooted in faith.</em></h2>
+      <p class="lede rv">Some journeys ask for more than a destination. They ask for time, thought and care.</p>
+      <p class="body-copy rv">Zia-E-Madni is shaping a travel experience centred on the significance of the Holy Lands and the people making the journey. Begin with a conversation; make room for the details that matter to you.</p>
+
+      <dl class="dossier rv">
+        <div><dt>Company</dt><dd data-bind="brand.legalName"></dd></div>
+        <div data-render="established" hidden><dt>Established</dt><dd></dd></div>
+        <div>
+          <dt>Accreditation</dt>
+          <dd class="accred">
+            <img src="assets/logos/iata-accredited-agent.png" width="183" height="123" alt="IATA accredited agent" loading="lazy">
+            <img src="assets/logos/taap-member.png" width="179" height="147" alt="Travel Agents Association of Pakistan (TAAP)" loading="lazy">
+            <span data-bind="brand.glNumber"></span>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXPERIENCES ===== -->
+<section id="experiences" class="section section--line">
   <div class="wrap">
     <header class="shead rv">
       <div>
-        <p class="eyebrow">Experiences</p>
+        <p data-n="IX" class="eyebrow">Experiences</p>
         <h2 class="title rv-h">Our journey. Our experiences. <em>Our legacy.</em></h2>
       </div>
       <p class="shead__lede">Authentic photographs from the Holy Lands and from our own doors. Tap any image to view it full screen.</p>
@@ -1036,27 +1236,23 @@ img:not([src]){visibility:hidden}
   </div>
 </section>
 
-<!-- =====================================================================
-     9 · TESTIMONIALS
-     ===================================================================== -->
+<!-- ===== TESTIMONIALS ===== -->
 <section id="testimonials" class="section section--alt">
   <div class="wrap">
     <header class="shead shead--stack rv">
-      <p class="eyebrow">Testimonials</p>
+      <p data-n="X" class="eyebrow">Testimonials</p>
       <h2 class="title rv-h">Their journey. Their words. <em>Their experience.</em></h2>
     </header>
     <div class="testis" data-render="testimonials"></div>
   </div>
 </section>
 
-<!-- =====================================================================
-     10 · CONTACT
-     ===================================================================== -->
+<!-- ===== CONTACT ===== -->
 <section id="contact" class="section section--line">
   <div class="wrap">
     <header class="shead rv">
       <div>
-        <p class="eyebrow">Contact</p>
+        <p data-n="XI" class="eyebrow">Contact</p>
         <h2 class="title rv-h">Speak with <em>our team.</em></h2>
       </div>
       <p class="shead__lede">Two Karachi branches, one team. Call, message on WhatsApp or visit us.</p>
@@ -1101,9 +1297,7 @@ img:not([src]){visibility:hidden}
   </div>
 </section>
 
-<!-- =====================================================================
-     11 · FINAL CTA
-     ===================================================================== -->
+<!-- ===== FINAL WHATSAPP ENQUIRY ===== -->
 <section id="cta" class="cta" aria-labelledby="cta-title">
   <div class="cta__bg" aria-hidden="true">
     <img src="assets/images/places/madinah-masjid-nabawi-1600.webp"
@@ -1448,6 +1642,90 @@ window.ZIA_CONFIG = {
       brochure: "brochure_ramzan",
       chips: ["20 Shaban – 10 Ramzan", "Saudia direct", "12 + 8 nights"],
       art: { img: "brochure_ramzan", pos: "5% 83%", zoom: 1.5, brochure: true, wide: true }
+    },
+    {
+      slug: "eid-madina-umrah-23-feb-2027",
+      tag: "16 Ramzan – 05 Shawwal · Direct airline",
+      title: "Eid-e-Madina Umrah Package 2027",
+      date: "2027-02-23",
+      duration: "23 February to 15 March 2027 (16 Ramzan to 05 Shawwal)",
+      airline: "Direct airline",
+      makkahHotel: "Badar Masa · 600 m",
+      madinahHotel: "Manar Al Eman · 100 m",
+      rooms: [
+        { type: "Sharing", price: "399,000" },
+        { type: "Quad",    price: "415,000" },
+        { type: "Triple",  price: "495,000" },
+        { type: "Double",  price: "545,000" }
+      ],
+      included: ["Visa", "Hotels", "Group leader", "Transport by bus", "Ziyaraat: Makkah, Madinah"],
+      ramadan: true,
+      brochure: "brochure_eid_madina",
+      chips: ["16 Ramzan – 05 Shawwal", "Direct airline", "Group leader"],
+      art: { img: "brochure_eid_madina", pos: "50% 50%", zoom: 1, brochure: true }
+    },
+    {
+      slug: "eid-madina-15-days-23-feb-2027",
+      tag: "15 days · Qatar Airways short connection",
+      title: "Eid-e-Madina 15-Day Umrah Package 2027",
+      date: "2027-02-23",
+      duration: "15 days · 23 February to 09 March 2027 (15 Ramzan to 01 Shawwal)",
+      airline: "Qatar Airways",
+      flight: "Short connection",
+      makkahHotel: "Badar Masa · 600 m",
+      madinahHotel: "Manar Al Eman · 100 m",
+      rooms: [
+        { type: "Quad",   price: "375,000" },
+        { type: "Triple", price: "425,000" },
+        { type: "Double", price: "485,000" }
+      ],
+      included: ["Tickets", "Visa", "Hotels", "Group leader", "Transport by bus", "Ziyaraat: Makkah, Madinah"],
+      ramadan: true,
+      brochure: "brochure_eid_madina_15",
+      chips: ["15 days", "15 Ramzan – 01 Shawwal", "Qatar Airways", "Tickets included"],
+      art: { img: "brochure_eid_madina_15", pos: "50% 50%", zoom: 1, brochure: true }
+    },
+    {
+      slug: "ramzan-madinah-28-feb-2027-package-01",
+      tag: "Package 01 · Last Ashra in Madinah",
+      title: "Ramzan Madinah 20-Day Umrah · Package 01",
+      date: "2027-02-28",
+      duration: "20 days · 28 February to 20 March 2027 (20 Ramzan to 10 Shawwal)",
+      airline: "Direct airline",
+      makkahHotel: "Badar Masa · 600 m",
+      madinahHotel: "Manar Al Eman · 100 m",
+      rooms: [
+        { type: "Sharing", price: "370,000" },
+        { type: "Quad",    price: "338,000" },
+        { type: "Triple",  price: "450,000" },
+        { type: "Double",  price: "505,000" }
+      ],
+      included: ["Visa", "Hotels", "Group leader", "Transport by bus", "Ziyaraat: Makkah, Madinah"],
+      ramadan: true,
+      brochure: "brochure_ramzan_madinah_20",
+      chips: ["20 days", "20 Ramzan – 10 Shawwal", "Last Ashra in Madinah", "Direct airline"],
+      art: { img: "brochure_ramzan_madinah_20", pos: "4% 60%", zoom: 2, brochure: true }
+    },
+    {
+      slug: "ramzan-madinah-28-feb-2027-package-02",
+      tag: "Package 02 · Last Ashra in Madinah",
+      title: "Ramzan Madinah 20-Day Umrah · Package 02",
+      date: "2027-02-28",
+      duration: "20 days · 28 February to 20 March 2027 (20 Ramzan to 10 Shawwal)",
+      airline: "Direct airline",
+      makkahHotel: "Snood Mawten · Shuttle",
+      madinahHotel: "3 Point Al Rida · 200 m",
+      rooms: [
+        { type: "Sharing", price: "345,000" },
+        { type: "Quad",    price: "360,000" },
+        { type: "Triple",  price: "425,000" },
+        { type: "Double",  price: "490,000" }
+      ],
+      included: ["Visa", "Hotels", "Group leader", "Transport by bus", "Ziyaraat: Makkah, Madinah"],
+      ramadan: true,
+      brochure: "brochure_ramzan_madinah_20",
+      chips: ["20 days", "20 Ramzan – 10 Shawwal", "Last Ashra in Madinah", "Direct airline"],
+      art: { img: "brochure_ramzan_madinah_20", pos: "98% 60%", zoom: 2, brochure: true }
     }
   ],
 
@@ -1479,6 +1757,35 @@ window.ZIA_CONFIG = {
   ticketServices: ["Umrah packages", "Umrah visa", "Transport", "Makkah, Madinah ziyarat"],
   iraqCities: ["Najaf", "Karbala", "Baghdad", "Kadhimiya"],
 
+  /* ---------- Home-page hero film (Makkah to Madinah). Local, muted, no audio track.
+     The film is attached only after the page has loaded, and never on reduced-motion, data-saver or 2G. ---------- */
+  heroFilm: {
+    desktop: "assets/videos/hero/zmt-hero-desktop-v1.mp4",           // 1280x720, about 1.6 MB
+    mobile:  "assets/videos/hero/zmt-hero-mobile-v2.mp4",            // 480x864, about 0.3 MB
+    posterDesktop: "assets/images/hero/hero-film-poster-desktop-1600.webp",
+    posterMobile:  "assets/images/hero/hero-film-poster-mobile-v2-540.webp",
+    makkahNight: "assets/videos/hero/zmt-makkah-night-v1.mp4",       // 9:16 clip used in the Makkah & Madinah section
+    switchAt: 6.4                                                     // second at which the film moves from Makkah to Madinah
+  },
+
+  /* ---------- Services (text is limited to what the published packages state) ---------- */
+  services: [
+    { icon: "passport", title: "Visa",             text: "Included in our published group Umrah packages." },
+    { icon: "hotel",    title: "Hotels",           text: "Makkah and Madinah hotels are named on every package, with distances where published." },
+    { icon: "guide",    title: "Group leader",     text: "A group leader is included with our group packages." },
+    { icon: "bus",      title: "Transport by bus", text: "Ground transport by bus is included in our group packages." },
+    { icon: "dome",     title: "Ziyaraat",         text: "Ziyaraat of Makkah and Madinah, and on some packages Taif and Badar." },
+    { icon: "plane",    title: "Flights & tickets", text: "Direct-airline group departures, plus international and domestic tickets." }
+  ],
+
+  /* ---------- Iraq tour memories (a video file is fetched only when a visitor presses play) ----------
+     Add one object per video, then upload the files under assets/videos/iraq/ and assets/images/iraq/:
+       { title: "Title of the memory", caption: "Optional line, e.g. group and month",
+         video: "assets/videos/iraq/example.mp4", poster: "assets/images/iraq/example.webp",
+         ratio: "portrait" }          // "portrait" (9:16, default) or "landscape" (16:9)
+     While the list is empty the section shows a "coming soon" panel. ---------- */
+  iraqMemories: [],
+
   /* ---------- Verse shown on the home page. Set to null to hide it. ---------- */
   verse: {
     ar: "جَعَلَ اللَّهُ الْكَعْبَةَ الْبَيْتَ الْحَرَامَ قِيَامًا لِلنَّاسِ",
@@ -1506,6 +1813,12 @@ window.ZIA_CONFIG = {
                alt: "Company brochure: 24-day Rajab and Shaban Umrah, packages 01 and 02, departing 31 December 2026" },
     brochure_ramzan: { dir: "brochures/ramzan-e-madinah-28-jan-2027-brochure", widths: [360, 1000], w: 1000, h: 1250,
                alt: "Company brochure: Ramzan-e-Madinah package, departing 28 January 2027, 20 Shaban to 10 Ramzan, packages 01 and 02" },
+    brochure_eid_madina: { dir: "brochures/eid-madina-umrah-23-feb-2027-brochure", widths: [360, 1000], w: 1000, h: 1250,
+               alt: "Company brochure: Eid-e-Madina Umrah Package 2027, departing 23 February 2027, 16 Ramzan to 05 Shawwal" },
+    brochure_eid_madina_15: { dir: "brochures/eid-madina-15-days-23-feb-2027-brochure", widths: [360, 1000], w: 1000, h: 1250,
+               alt: "Company brochure: Eid-e-Madina 15-day Umrah Package 2027, departing 23 February 2027, Qatar Airways short connection" },
+    brochure_ramzan_madinah_20: { dir: "brochures/ramzan-madinah-20-days-28-feb-2027-brochure", widths: [360, 1000], w: 1000, h: 1250,
+               alt: "Company brochure: Ramzan Madinah 20-day Umrah Package 2027, packages 01 and 02, departing 28 February 2027, Last Ashra in Madinah" },
     flyer_tickets:  { dir: "brochures/flight-tickets-flyer", widths: [360, 1080], w: 1080, h: 1392,
                alt: "Company flyer: international and domestic tickets available now" }
   }
@@ -1580,7 +1893,7 @@ window.ZIA_CONFIG = {
   window.ZiaUI.closeMenu = function () { setMenu(false); };
 
   /* ---------- Active section in the navigation ---------- */
-  var alias = { departures: 'umrah', cta: 'contact' };
+  var alias = { departures: 'umrah', services: 'umrah', holy: 'umrah', cta: 'contact' };
   if ('IntersectionObserver' in window) {
     var so = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
@@ -1821,7 +2134,8 @@ window.ZIA_CONFIG = {
   }
 
   function renderFacts() {
-    var days = C.packages.map(function (p) { return parseInt(p.duration, 10); }).filter(isFinite);
+    var days = C.packages.filter(function (p) { return /direct/i.test((p.airline || '') + ' ' + (p.flight || '')); })
+      .map(function (p) { var m = /^(\d+)\s*days?\b/i.exec(p.duration || ''); return m ? +m[1] : NaN; }).filter(isFinite);
     var items = [];
     items.push({ num: String(B.length).padStart(2, '0'), label: 'Branches in Karachi' });
     if (days.length) items.push({ num: String(Math.min.apply(null, days)), suffix: 'days', label: 'Group Umrah with a direct airline' });
@@ -1922,6 +2236,118 @@ window.ZIA_CONFIG = {
         '<a class="btn btn--line" data-b="1" data-wa="umrah" href="#contact">' + ico('wa') + ' ' + esc(B[1].short) + '</a></div></div></article>';
     }).join('') : '<div class="soon plate plate--tab"><h3>Client reviews</h3><p>Approved video and written testimonials will appear here.</p></div>');
     $$('.vplate').forEach(initVideo);
+  }
+
+  function renderServices() {
+    set('services', (C.services || []).map(function (s, i) {
+      return '<li class="rv"' + stagger(i) + '><span class="svc__ic">' + ico(s.icon) + '</span><h3>' + esc(s.title) + '</h3><p>' + esc(s.text) + '</p></li>';
+    }).join(''));
+  }
+
+  /* Hotel names on the live packages (names only: distances and nights stay on each package) */
+  function hotelNames(key) {
+    var seen = {}, out = [];
+    C.packages.filter(function (p) { return !p.date || p.date >= today(); }).forEach(function (p) {
+      var n = String(p[key] || '').split(' · ')[0].replace(/\s*\(.*?\)/g, '').replace(/\s+(Hotel|Shuttle)\b/gi, '').replace(/\s+/g, ' ').trim();
+      if (n && !seen[n.toLowerCase()]) { seen[n.toLowerCase()] = 1; out.push(n); }
+    });
+    return out;
+  }
+  function renderHoly() {
+    ['makkah', 'madinah'].forEach(function (c) {
+      set('hotels-' + c, hotelNames(c + 'Hotel').map(function (n) { return '<li>' + esc(n) + '</li>'; }).join(''));
+    });
+  }
+
+  function renderIraqMemories() {
+    var box = $('#iraq-memories'), list = C.iraqMemories || [];
+    if (!box) return;
+    var el = $('[data-render="iraq-memories"]', box);
+    if (!list.length) {
+      el.innerHTML = '<div class="mem-soon plate plate--tab rv"><p class="eyebrow eyebrow--center">Coming soon</p>' +
+        '<h3>Films from our Iraq journeys will <em>appear here.</em></h3><p>Moments from the cities and the people we travel with, shared as soon as they are ready.</p></div>';
+      return;
+    }
+    el.innerHTML = list.map(function (m, i) {
+      var wide = m.ratio === 'landscape';
+      return '<article class="mem' + (wide ? ' mem--wide' : '') + ' rv"' + stagger(i) + '>' +
+        '<div class="vplate plate' + (wide ? ' vplate--wide' : '') + '" data-video="' + esc(m.video) + '" data-poster="' + esc(m.poster || '') + '">' +
+          '<video playsinline preload="none" aria-label="' + esc(m.title) + '"></video>' +
+          '<button class="vplay" type="button" aria-label="Play: ' + esc(m.title) + '"><span class="vplay__ring">' + ico('play') + '</span><span class="vplay__lbl">Watch</span></button>' +
+          '<div class="verr" role="alert" hidden><p>This video couldn’t play here. Try again.</p><button class="btn btn--line btn--sm" type="button">Try again</button><a class="btn btn--line btn--sm" href="' + esc(m.video) + '" download>Download video</a></div>' +
+        '</div><div class="mem__txt"><h4>' + esc(m.title) + '</h4>' + (m.caption ? '<p>' + esc(m.caption) + '</p>' : '') + '</div></article>';
+    }).join('');
+    $$('.vplate', el).forEach(initVideo);
+  }
+
+  /* =====================================================================
+     Cinematic films. The still photograph is always the first paint and the fallback.
+     A film is attached only after the page has loaded and the browser is idle, and never on
+     reduced-motion, data-saver or 2G connections. Films pause when off screen or in a hidden tab.
+     ===================================================================== */
+  function filmAllowed(heavy) {
+    try {
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+      var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      if (c) {
+        if (c.saveData) return false;
+        if (/(^|-)2g$/.test(c.effectiveType || '')) return false;
+        if (heavy && c.effectiveType === '3g') return false;
+      }
+    } catch (e) { /* ignore */ }
+    return true;
+  }
+  function whenIdle(fn) {
+    var go = function () { if ('requestIdleCallback' in window) requestIdleCallback(fn, { timeout: 2500 }); else setTimeout(fn, 1200); };
+    if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
+  }
+  function playMuted(v) {
+    v.muted = true;
+    var p = v.play(); if (p && p.catch) p.catch(function () { /* autoplay refused: the photograph stays */ });
+  }
+
+  function initHeroFilm() {
+    var v = $('#hero-film'), f = C.heroFilm, hero = v && v.closest('.hero');
+    if (!v || !f || !v.canPlayType || !v.canPlayType('video/mp4')) return;
+    var narrow = !!(window.matchMedia && matchMedia('(max-width: 899px)').matches);
+    if (!filmAllowed(!narrow)) return;
+    var scene = $('.hero__scene', hero), cur = -1, began = false;
+    v.addEventListener('playing', function () { hero.classList.add('has-film'); });
+    v.addEventListener('error', function () { hero.classList.remove('has-film'); });
+    v.addEventListener('timeupdate', function () {
+      var i = v.currentTime >= (f.switchAt || 6.4) ? 1 : 0;
+      if (i !== cur && scene) { cur = i; scene.setAttribute('data-i', i); }
+    });
+    whenIdle(function () {
+      if (began) return; began = true;
+      v.poster = narrow ? f.posterMobile : f.posterDesktop;
+      v.src = narrow ? f.mobile : f.desktop;
+      v.preload = 'auto';
+      playMuted(v);
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        if (!began) return;
+        if (es[0].isIntersecting) { if (v.paused && !document.hidden) playMuted(v); } else if (!v.paused) v.pause();
+      }, { threshold: 0.05 }).observe(hero);
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (!began) return;
+      if (document.hidden) v.pause(); else if (hero.getBoundingClientRect().bottom > 0) playMuted(v);
+    });
+  }
+
+  function initHolyFilm() {
+    var v = $('#holy-film'), f = C.heroFilm;
+    if (!v || !f || !v.canPlayType || !v.canPlayType('video/mp4') || !filmAllowed(false) || !('IntersectionObserver' in window)) return;
+    var box = v.closest('.holy__media'), began = false;
+    v.addEventListener('playing', function () { box.classList.add('has-film'); });
+    new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) {
+        if (!began) { began = true; v.poster = f.posterMobile; v.src = f.makkahNight; v.preload = 'auto'; }
+        if (v.paused && !document.hidden) playMuted(v);
+      } else if (!v.paused) v.pause();
+    }, { rootMargin: '200px 0px' }).observe(box);
   }
 
   function renderContact() {
@@ -2068,7 +2494,7 @@ window.ZIA_CONFIG = {
       .filter(function (r) { return r[1]; });
     var li = function (a, icon, cls) { return (a || []).map(function (i) { return '<li class="' + cls + '">' + ico(icon) + '<span>' + esc(i) + '</span></li>'; }).join(''); };
     var first = p.rooms[0], rest = p.rooms.slice(1);
-    return '<div class="detail__bar"><div class="wrap"><a class="btn btn--line btn--sm" href="#umrah" data-close-detail>' + ico('arrow-left') + ' All journeys</a>' +
+    return '<div class="detail__bar"><div class="wrap"><a class="btn btn--line btn--sm" href="' + (p.ramadan ? '#ramadan' : '#umrah') + '" data-close-detail>' + ico('arrow-left') + ' All journeys</a>' +
       '<a class="brand" href="#home" data-close-detail aria-label="Zia-E-Madni home"><img class="brand__mark" src="' + A('assets/logos/zia-e-madni-calligraphy-160.webp') + '" width="42" height="36" alt=""></a></div></div>' +
       '<div class="wrap detail__in"><p class="eyebrow">' + (p.ramadan ? 'Ramadan Umrah' : 'Umrah') + '</p><h2 id="detail-title">' + esc(p.title) + '</h2>' +
       '<div class="detail__grid"><div>' +
@@ -2139,11 +2565,19 @@ window.ZIA_CONFIG = {
   /* =====================================================================
      Boot
      ===================================================================== */
-  renderSelects(); renderVerse(); renderFacts(); renderPackages(); renderDepartures();
-  renderTickets(); renderIraq(); renderGallery(); renderTestimonials(); renderContact(); renderBindings();
-  bindForm($('#plan-form')); bindForm($('#concierge-form'));
-  bindWhatsApp(); route(); injectJsonLd();
-  if (window.ZiaUI) window.ZiaUI.reveal();
+  /* Speed: run the start-up work as a chain of short tasks so the browser can paint and answer taps in between. */
+  var steps = [
+    renderSelects, renderVerse, renderFacts, renderPackages, renderServices, renderHoly, renderDepartures, renderTickets, renderIraq,
+    renderIraqMemories, renderGallery, renderTestimonials, renderContact, renderBindings,
+    function () { bindForm($('#plan-form')); bindForm($('#concierge-form')); },
+    bindWhatsApp, route, injectJsonLd, initHeroFilm, initHolyFilm,
+    function () { if (window.ZiaUI) window.ZiaUI.reveal(); }
+  ];
+  (function next(i) {
+    if (i >= steps.length) { window.__ziaAppReady = true; return; }
+    try { steps[i](); } catch (err) { if (window.console) console.error(err); }
+    setTimeout(function () { next(i + 1); }, 0);
+  })(0);
 })();
 
 
